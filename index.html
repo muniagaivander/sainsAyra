@@ -1,7 +1,7 @@
 <!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Sains Ayra • Level 2</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:930px;padding:20px;color:#242248;background:#f6f5ff;font:17px/1.55 system-ui}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{margin:4px 0 24px;font-weight:850;font-size:21px}small,label{font-weight:650;font-size:14px;color:#615d81}section,article,button,input{border:1px solid #dedbf1;background:white;border-radius:18px;padding:18px;color:inherit;font:inherit}section,article{margin-bottom:16px;padding:clamp(17px,4vw,36px)}button{cursor:pointer;font-weight:650;padding:13px 18px;border-radius:14px}button:hover,button.active{background:#eeeaff;border-color:#6345dc}button.primary{background:#583acb;color:white;border-color:transparent}button.primary:hover{background:#4227af}button:disabled{opacity:.4;cursor:default}.hero{background:linear-gradient(120deg,#2a2063,#5935b2);color:white;position:relative;overflow:hidden}.hero button{color:#34217c}.hero p{max-width:72%}.hero svg{position:absolute;right:1%;width:26%;top:12%;pointer-events:none}h1,h2,h3{line-height:1.3;margin:0 0 14px}h1{font-size:clamp(25px,4vw,38px)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:12px}.grid button{text-align:left;display:grid;gap:5px;padding:18px}.grid b{font-size:30px}.choice,input{width:100%;text-align:left;margin:6px 0}.choice strong{display:inline-block;width:32px;color:#684ac7}progress{width:100%;accent-color:#6440da;margin:18px 0 26px}.nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}.nav button{padding:6px;min-width:38px;border-radius:10px;font-size:14px}.done,.ok{color:#08694e;background:#dcf8ef}.bad{color:#943916;background:#fff0df}.nav .active{outline:2px solid #684ac7}.tag{padding:5px 10px;border-radius:9px;font-size:14px;font-weight:bold}aside{background:#f4f1ff;padding:15px;border-radius:12px;margin-top:16px}p{overflow-wrap:anywhere}footer{text-align:center;margin:30px 0;font-size:14px}a{color:#55409c}
-</style>
+.topics{grid-template-columns:repeat(auto-fit,minmax(min(355px,100%),1fr));gap:18px}.topicCard{display:flex;flex-direction:column;margin:0;padding:18px}.topicCard h3{display:flex;align-items:center;gap:12px;font-size:19px}.topicCard span{font-size:32px}.actions{display:grid;grid-template-columns:1fr 1.28fr;gap:8px}.actions button,.choices button,.topicCard .short,#previous,#next{font-size:15px;padding:12px 9px;text-align:center;align-items:center;line-height:1.35}.topicCard .short{margin:auto 0 14px;color:#5943ac;background:none;border:0;text-align:left;padding:8px 0}.short:hover{text-decoration:underline}.actions button:first-child{background:#f0edff;color:#462aab}.choices{display:flex;flex-wrap:wrap;gap:8px}.choices .active{background:#5636bc;color:white}#detail{margin:20px 0;padding:22px;border-left:5px solid #8561df}#detail h2,section h1,section h3{margin-top:10px}@media(max-width:420px){body{padding:12px}.topicCard{padding:13px}.actions button{font-size:14px;padding:12px 5px}#detail{padding:15px}}</style>
 <header>✦ Sains Ayra <small>OLIMPIADE SAINS · LEVEL 2</small></header><main id="app"></main>
 <script>const bank = `🫀 Organ manusia dan tumbuhan
 Saat Ayra berlari, organ apa yang memompa darah lebih cepat ke otot?|Jantung|Paru-paru|Ginjal|Lambung|Otot yang bekerja membutuhkan lebih banyak oksigen. Jantung mempercepat aliran darah yang membawa oksigen itu.
@@ -148,10 +148,114 @@ Apa istilah untuk perubahan uap menjadi cair dalam alat distilasi?|kondensasi/pe
 const app=document.querySelector('main'), all=bank.flatMap(t=>t.items)
 let list,answers,pos,title,exam,end,timer
 function shuffle(a){a=[...a];for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const lessons=`Ikuti perjalanan air dan udara|Setiap bagian tubuh punya tugas. Pilih satu bagian untuk melihat bagaimana ia bekerja bersama bagian lain.|Ayra baru selesai berlari. Organ mana yang memompa darah lebih cepat ke otot?|Jantung|Paru-paru|Jantung mendorong darah ke seluruh tubuh. Paru-paru membantu memasukkan oksigen ke darah.
+🫁 Paru-paru|Hidung → paru-paru → darah|Saat menarik napas, kita memasukkan udara. Di kantong kecil bernama alveolus, oksigen masuk ke darah.
+🫀 Jantung|Jantung → otot → jantung|Jantung bekerja seperti pompa. Saat kita berlari, otot perlu lebih banyak oksigen sehingga jantung berdetak lebih cepat.
+🍎 Pencernaan|Mulut → kerongkongan → lambung → usus|Gigi mengunyah makanan. Lambung mengaduknya. Usus halus menyerap sari makanan dengan bantuan tonjolan kecil seperti jari.
+💧 Ginjal dan hati|Dua organ, dua tugas|Ginjal menyaring darah dan membuang sisa lewat urine. Hati membuat empedu yang membantu mencerna lemak.
+👁️ Mata|Terang → pupil mengecil|Pupil adalah lubang di tengah bagian berwarna pada mata. Di tempat gelap, pupil membesar agar lebih banyak cahaya masuk.
+🌱 Akar dan batang|Tanah → akar → batang → daun|Rambut akar menyerap air dan mineral. Pembuluh xilem membawa air ke daun. Pembuluh floem membawa gula hasil buatan daun ke bagian lain.
+🍃 Daun|Air + karbon dioksida + cahaya → makanan|Zat hijau daun menangkap cahaya untuk membuat makanan. Proses ini disebut fotosintesis. Pori kecil bernama stomata menjadi jalan keluar masuk gas dan keluarnya uap air.
+🌸 Bunga|Bunga → buah dan biji|Serbuk sari dari kepala sari bisa menempel di kepala putik. Setelah pembuahan, bakal buah tumbuh menjadi buah dan bakal biji menjadi biji.
+#
+Apa yang berubah di sawah?|🌾 Padi → 🐭 Tikus → 🐍 Ular → 🦅 Elang. Panah mengarah dari makanan ke pemakannya. Coba ubah jumlah satu makhluk hidup.|Jika ular makin sedikit, apa yang mungkin terjadi pada padi karena lebih banyak tikus bertahan hidup?|Padi berkurang|Padi bertambah|Lebih banyak tikus bisa memakan lebih banyak padi. Satu perubahan bisa memengaruhi beberapa makhluk hidup.
+🌾 Padi berkurang|Tikus kekurangan makanan|Padi membuat makanan dengan bantuan cahaya Matahari. Tumbuhan seperti padi disebut produsen. Jika padi berkurang, lebih sedikit makanan tersedia untuk tikus.
+🐭 Tikus bertambah|Padi lebih banyak dimakan|Tikus adalah konsumen pertama karena memakan tumbuhan. Jika ada banyak tikus, ular juga lebih mudah menemukan mangsa.
+🐍 Ular berkurang|Tikus lebih jarang dimangsa|Tikus mungkin bertambah. Elang kehilangan salah satu makanannya, tetapi mungkin masih bisa berburu hewan lain.
+🍂 Pengurai berkurang|Daun mati menumpuk|Jamur dan bakteri menguraikan sisa makhluk hidup. Hasilnya membantu mengembalikan unsur hara ke tanah.
+🐝 Lebah datang|Lebah dan bunga sama-sama untung|Lebah mendapat nektar. Serbuk sari ikut terbawa ke bunga lain. Hubungan saling menguntungkan disebut mutualisme.
+🌿 Benalu tumbuh|Benalu untung, pohon rugi|Benalu mengambil air dan mineral dari inangnya. Ini disebut parasitisme. Anggrek yang hanya menumpang tanpa merugikan pohon adalah contoh komensalisme.
+#
+Dari mana bunyi datang?|Benda yang bergetar membuat udara di dekatnya ikut bergetar. Getaran merambat sampai ke telinga. Coba pilih apa yang terjadi pada alat musik atau ruangan.|Ayra ingin mengurangi suara yang memantul di kamar kosong. Apa yang bisa dipasang?|Tirai tebal|Cermin lebar|Kain tebal menyerap sebagian bunyi. Cermin yang keras lebih banyak memantulkannya.
+🎸 Petik senar|Senar bergetar → terdengar nada|Saat senar disentuh sampai diam, bunyinya berhenti. Senar yang bergetar lebih cepat menghasilkan nada lebih tinggi.
+🥁 Pukul lebih kuat|Getaran lebih lebar → bunyi lebih keras|Keras dan tinggi itu berbeda. Drum besar bisa berbunyi keras dengan nada rendah. Peluit kecil bisa bernada tinggi meski ditiup pelan.
+🧵 Tegangkan benang|Suara melewati benang|Pada telepon kaleng, benang yang tegang meneruskan getaran. Bunyi bisa merambat melalui benda padat, air, dan udara. Di ruang hampa bunyi tidak merambat.
+⛰️ Tepuk di dekat tebing|Tepuk … tepuk!|Bunyi yang memantul kembali setelah bunyi asli selesai disebut gema. Jika pantulannya bertumpuk dengan bunyi asli, namanya gaung.
+#
+Jadi detektif cahaya|Cahaya dari lampu dapat sampai ke mata secara langsung atau setelah memantul dari benda. Pilih benda yang akan terkena cahaya senter.|Ayra ingin menerangi bagian belakang buku tanpa memindahkan buku. Apa yang bisa mengarahkan cahaya ke sana?|Cermin yang dimiringkan|Papan tebal di depan senter|Cermin dapat mengubah arah cahaya lewat pemantulan. Papan tebal justru menutup jalannya cahaya.
+📕 Buku tebal|Cahaya terhalang → bayangan gelap|Cahaya merambat lurus di udara. Jika buku didekatkan ke lampu kecil dan layar tetap, bayangan buku di layar membesar.
+🪞 Cermin|Cahaya memantul|Cermin datar menunjukkan bayangan seperti dirimu. Cermin cembung di tikungan memperlihatkan area yang lebih luas.
+🥛 Gelas air|Cahaya berbelok|Cahaya yang lewat miring dari air ke udara berubah arah. Pembiasan ini membuat pensil dalam air terlihat bengkok.
+🪟 Kaca buram|Cahaya lewat tetapi menyebar|Ruangan tetap terang, tetapi kita sulit melihat bentuk benda dengan jelas di balik kaca buram.
+🌈 Prisma|Cahaya putih → banyak warna|Warna-warna dalam cahaya putih dibelokkan sedikit berbeda oleh prisma. Terurainya warna ini disebut dispersi.
+#
+Bagaimana panas berpindah?|Panas berpindah dari benda yang lebih hangat ke benda yang lebih dingin. Pilih kejadian untuk melihat jalannya panas.|Sup hangat ingin dijaga agar tidak cepat dingin. Apa yang membantu?|Menutup wadah|Meniup permukaan sup|Penutup mengurangi udara hangat dan uap air yang keluar. Meniup sup justru mempercepat pendinginan.
+🥄 Sendok dalam sup|Konduksi · lewat sentuhan|Panas merambat dari ujung sendok ke gagangnya. Logam mudah menghantarkan panas, jadi disebut konduktor.
+🍲 Air dalam panci|Konveksi · ikut aliran|Air hangat di bagian bawah naik. Air yang lebih dingin turun menggantikannya. Aliran ini ikut membawa panas.
+☀️ Matahari|Radiasi · lewat pancaran|Panas Matahari sampai ke Bumi meski melewati ruang hampa. Panas ini tidak perlu dibawa oleh udara atau air.
+🪵 Gagang kayu|Isolator · panas merambat lambat|Kayu kering lebih lambat menghantarkan panas daripada logam. Karena itu gagang kayu tidak secepat gagang logam menjadi panas.
+#
+Ayo gerakkan benda|Gaya adalah dorongan atau tarikan. Gaya bisa mengubah gerak, arah, atau bentuk benda. Pilih satu tindakan dan perhatikan akibatnya.|Mobil mainan didorong sama kuat di dua tempat. Di mana mobil biasanya melaju lebih jauh?|Lantai keramik halus|Karpet tebal|Karpet lebih menghambat gerak roda. Di lantai halus mobil lebih mudah melaju.
+⚽ Tendang bola|Diam → bergerak|Dorongan kaki membuat bola bergerak. Jika bola yang sedang bergerak ditendang dari samping, arahnya berubah.
+🚲 Tekan rem|Melaju → melambat|Gaya gesek pada rem membantu memperlambat roda. Gesekan sepatu dengan lantai juga membantu kita berjalan tanpa terpeleset.
+🧲 Dekatkan magnet|Kutub sama menolak, berbeda menarik|Dua kutub utara saling menolak. Kutub utara dan selatan saling menarik. Magnet juga dapat menarik benda dari besi.
+🍎 Lepaskan buah|Buah jatuh ke tanah|Bumi menarik buah ke bawah. Gaya tarik Bumi disebut gravitasi.
+🌀 Regangkan pegas|Pegas kembali saat dilepas|Jika hanya sedikit diregangkan, pegas bisa kembali ke bentuk semula. Berbeda dengan plastisin yang tetap pipih setelah ditekan.
+#
+Jelajahi tata surya|Mulai dari planet terdekat dengan Matahari. Pilih nama untuk membandingkan cirinya. Delapan planet utama mengelilingi Matahari. Pluto juga ikut kita kunjungi.|Planet ini lebih jauh dari Matahari daripada Merkurius, tetapi lebih panas. Planet apa ini?|Venus|Mars|Udara tebal di Venus menahan banyak panas. Dekat dengan Matahari saja belum cukup untuk menjadi planet terpanas.
+🪨 Merkurius|1 · Paling dekat dan paling kecil|Permukaannya berbatu dan penuh kawah. Siangnya sangat panas, tetapi malamnya sangat dingin karena lapisan gasnya tipis sekali.
+🟡 Venus|2 · Paling panas|Lapisan gas tebal di Venus menahan panas seperti selimut. Itulah sebabnya Venus lebih panas daripada Merkurius.
+🌏 Bumi|3 · Rumah kita|Bumi memiliki lautan air cair dan kehidupan yang kita kenal. Bulan adalah satu-satunya satelit alami Bumi.
+🔴 Mars|4 · Planet merah|Debu yang mengandung karat besi membuat Mars tampak merah. Mars memiliki dua bulan kecil.
+🟠 Jupiter|5 · Planet terbesar|Jupiter adalah raksasa gas. Bintik Merah Besar di sana sebenarnya badai yang sangat besar.
+🪐 Saturnus|6 · Cincin paling mencolok|Cincin Saturnus tersusun dari banyak potongan es, batu, dan debu. Jupiter, Uranus, dan Neptunus juga punya cincin yang lebih samar.
+🩵 Uranus|7 · Berputar sambil rebah|Bayangkan gasing yang miring sekali. Sumbu putar Uranus juga sangat miring sehingga planet ini tampak menggelinding.
+🔵 Neptunus|8 · Planet utama terjauh|Di Neptunus angin bertiup sangat cepat. Satu putaran mengelilingi Matahari memerlukan sekitar 165 tahun Bumi.
+⚪ Pluto|Beda kelompok · Planet kerdil|Pluto tetap mengelilingi Matahari. Di sekitar jalur perjalanannya ada banyak benda lain yang juga mengelilingi Matahari. Pluto belum mendominasi daerah itu dengan gaya tariknya, jadi dikelompokkan terpisah dari delapan planet utama.
+#
+Apa isi gelasmu?|Campuran terbentuk ketika dua bahan atau lebih bergabung. Pilih bahan untuk melihat apa yang terjadi setelah diaduk lalu didiamkan.|Air tampak jernih. Setelah air menguap, ada garam tertinggal. Apa yang bisa kita simpulkan?|Garam tadi larut di air|Air tadi pasti murni|Jernih belum tentu murni. Garam yang larut tidak terlihat, tetapi masih ada di dalam air.
+🧂 Air dan garam|Homogen · merata|Sedikit garam larut dan tersebar merata. Bagian atas dan bawah air sama-sama mengandung garam. Campuran seperti ini disebut larutan.
+🫗 Air dan minyak|Heterogen · berbeda bagian|Setelah didiamkan, minyak membentuk lapisan di atas air. Bagian atas dan bawah berbeda.
+🟤 Air dan lumpur|Suspensi · bisa mengendap|Butiran lumpur yang cukup besar turun ke dasar setelah didiamkan. Butiran itu bisa tertahan di kertas saring.
+🥛 Air dengan sedikit susu|Koloid · partikel kecil tersebar|Partikel kecil dalam susu tidak cepat mengendap dan dapat menghamburkan cahaya. Koloid terlihat rata dari jauh, tetapi sebenarnya terdiri dari bagian-bagian kecil yang berbeda.
+🥣 Mayones|Emulsi · tetesan cairan dalam cairan|Minyak tersebar menjadi tetesan kecil dalam cairan berbahan dasar air. Kuning telur membantu agar tetesan itu tidak cepat menyatu lagi. Emulsi termasuk koloid.
+#
+Pilih cara memisahkan|Cari perbedaan antara bahan yang bercampur. Apakah ukurannya berbeda? Apakah salah satunya tertarik magnet atau bisa larut dalam air?|Ada pasir, garam, dan serbuk besi. Apa cara paling mudah mengambil besinya lebih dulu?|Dekatkan magnet|Tambahkan air saja|Magnet menarik besi. Air hanya membantu melarutkan garam dan masih menyisakan pasir bersama besi.
+🧲 Magnet|Besi + pasir → besi menempel|Gunakan magnet jika salah satu bahan tertarik magnet dan yang lain tidak.
+🪨 Ayakan|Pasir + kerikil → terpisah menurut ukuran|Lubang ayakan harus cukup besar untuk pasir tetapi cukup kecil agar kerikil tertahan.
+🫖 Penyaringan|Pasir + air → pasir tertahan|Kertas saring menahan pasir. Air yang lolos disebut filtrat. Garam terlarut juga ikut lolos sehingga tidak bisa diambil dengan cara ini.
+🧂 Kristalisasi|Air garam → kristal garam|Saat air menguap dan larutan makin pekat, garam bisa membentuk kristal. Ini berguna jika kita ingin mengambil garamnya.
+💧 Penyulingan|Air garam → air tawar|Dalam penyulingan atau distilasi, air menguap lalu uap didinginkan menjadi air kembali. Garam tertinggal. Kali ini yang ditampung adalah airnya.
+☁️ Sublimasi|Padat → gas tanpa menjadi cair|Jika satu bahan padat bisa langsung menjadi gas sementara bahan lain tetap padat, keduanya dapat dipisahkan. Contohnya kapur barus yang makin lama mengecil sementara pasir tetap ada.`.split('\n#\n').map(block=>{
+ const [head,...cards]=block.split('\n')
+ return {head:head.split('|'),cards:cards.map(line=>line.split('|'))}
+})
+function simulationLabel(i){
+ return 'Simulasi Khusus Topik ini ('+bank[i].items.length+' soal)'
+}
+function topicCard(t,i){
+ return `<article class="topicCard"><h3><span>${t.title.split(' ')[0]}</span>${t.title.slice(t.title.indexOf(' ')+1)}</h3><button class="short" onclick="topic(${i})">Latihan 7 soal · Paket A atau B →</button><div class="actions"><button onclick="learn(${i})">Pembahasan Materi</button><button class="primary" onclick="practice(${i},2)">${simulationLabel(i)}</button></div></article>`
+}
+function learn(i){
+ const {head,cards}=lessons[i]
+ app.innerHTML=`<div class=row><button onclick="home()">← Semua topik</button><small>PEMBAHASAN MATERI</small></div><br>
+ <section><small>${bank[i].title}</small><h1>${head[0]}</h1><p>${head[1]}</p>
+ <div class="choices">${cards.map(([name],j)=>`<button onclick="explore(${i},${j})">${name}</button>`).join('')}</div>
+ <aside id="detail" aria-live="polite"></aside>
+ <div class=row><button id="previous">← Sebelumnya</button><button id="next">Berikutnya →</button></div></section>
+ <section><small>COBA TEBAK · TANPA NILAI</small><h3>${head[2]}</h3>
+ <div class="choices guess">${shuffle([3,4]).map(n=>`<button onclick="guess(${i},${n},this)">${head[n]}</button>`).join('')}</div><div id="feedback" aria-live="polite"></div></section>
+ <div class=row><button onclick="home()">← Semua topik</button><button class=primary onclick="practice(${i},2)">${simulationLabel(i)}</button></div><br>`
+ explore(i,0);scrollTo(0,0)
+}
+function explore(i,j){
+ const cards=lessons[i].cards,[name,heading,body]=cards[j]
+ document.querySelectorAll('.choices:not(.guess) button').forEach((b,k)=>{b.classList.toggle('active',k===j);b.setAttribute('aria-pressed',k===j)})
+ document.getElementById('detail').innerHTML=`<small>${name} · ${j+1} / ${cards.length}</small><h2>${heading}</h2>${body}`
+ const prev=document.getElementById('previous'),next=document.getElementById('next')
+ prev.disabled=j===0;prev.onclick=()=>explore(i,j-1)
+ next.textContent=j===cards.length-1?'Dari awal ↺':'Berikutnya →'
+ next.onclick=()=>explore(i,(j+1)%cards.length)
+}
+function guess(i,n,el){
+ document.querySelectorAll('.guess button').forEach(b=>b.classList.toggle('active',b===el))
+ const h=lessons[i].head
+ document.getElementById('feedback').innerHTML=`<aside class="${n===3?'ok':'bad'}"><b>${n===3?'Tepat!':'Coba lagi, ya.'}</b> ${h[5]}</aside>`
+}
 function home(){
 clearInterval(timer)
 app.innerHTML=`<section class=hero><svg viewBox="0 0 200 190" aria-hidden=true><g transform="rotate(-25 100 95)"><circle cx="100" cy="95" r="62" fill="#ffbc80"/><path d="M43 71Q110 98 160 78M49 128Q100 144 151 128" stroke="#f99574" stroke-width="12" fill="none"/><path d="M40 78C-70 130 270 130 160 78" fill="none" stroke="#f9e899" stroke-width="11"/></g><path fill="white" d="M36 13l4 13 13 4-13 4-4 13-4-13-13-4 13-4zM162 132l4 13 13 4-13 4-4 13-4-13-13-4 13-4z"/></svg><h1>Halo, Ayra! 👋</h1><p>Siap mencoba simulasi?<br>30 pilihan ganda · 5 isian · 60 menit</p><button onclick="simulate()">Mulai simulasi →</button></section>
-<h2>Latihan per topik</h2><p>${all.length} soal ingatan, pemahaman, dan HOTS · Tanpa batas waktu. Pembahasan muncul setelah kamu menekan <b>Hasil</b> di soal terakhir.</p><div class=grid>${bank.map((t,i)=>`<button onclick="topic(${i})"><b>${t.title.split(' ')[0]}</b>${t.title.slice(t.title.indexOf(' ')+1)}<small>${t.items.length} soal →</small></button>`).join('')}</div><footer>Simulasi mengikuti format contoh KMSI 2025. Soal latihan disusun sendiri.<br><a href="https://science.nasa.gov/solar-system/planets/">Referensi tata surya · NASA</a></footer>`
+<h2>Belajar per topik</h2><p>${all.length} soal · Pilih materi atau langsung coba simulasi tanpa batas waktu. Tekan <b>Hasil</b> di soal terakhir untuk melihat pembahasan jawaban.</p><div class="grid topics">${bank.map(topicCard).join("")}</div><footer>Simulasi mengikuti format contoh KMSI 2025. Soal latihan disusun sendiri.<br><a href="https://science.nasa.gov/solar-system/planets/">Referensi tata surya · NASA</a></footer>`
 scrollTo(0,0)}
 function pack(items){
  const high=items.filter(x=>x.hot),basic=items.filter(x=>!x.hot)
